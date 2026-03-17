@@ -1,3 +1,8 @@
+---
+import FormUserName from "./FormUserName.astro";
+import nom from "./FormUserName.astro";
+---
+
 <style>
   #form {
     background: rgba(0, 0, 0, 0.15);
@@ -44,10 +49,7 @@
   }
 </style>
 
-<form id="formUser">
-  <input id="nombre" type="text" />
-  <button>Send</button>
-</form>
+<FormUserName />
 <button id="Users">Usuaris</button>
 <ul id="messages"></ul>
 <form id="form" action="">
@@ -60,18 +62,12 @@
 
   const form = document.getElementById("form");
   const input = document.getElementById("input");
-  const formUser = document.getElementById("formUser");
-  const nombre = document.getElementById("nombre");
   const messages = document.getElementById("messages");
   const users = document.getElementById("Users");
   let NOM;
 
-  formUser.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (nombre.value) {
-      NOM = nombre.value;
-      socket.emit("connected", NOM);
-    }
+  window.addEventListener("userConnected", (e) => {
+    NOM = e.detail;
   });
 
   form.addEventListener("submit", (e) => {

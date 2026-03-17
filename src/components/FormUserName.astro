@@ -1,0 +1,23 @@
+<form
+  id="formUser"
+  class="bg-black p-0.25rem fixed bottom-0 left-0 right-0 flex h-3rem box-border backdrop-blur-10px"
+>
+  <input id="nombre" type="text" />
+  <button>Send</button>
+</form>
+<script>
+  import { io } from "socket.io-client";
+  const socket = io("http://localhost:3000");
+  const formUser = document.getElementById("formUser");
+  const nombre = document.getElementById("nombre");
+
+  formUser.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (nombre.value) {
+      let nom = nombre.value;
+      socket.emit("connected", nombre.value);
+
+      window.dispatchEvent(new CustomEvent("userConnected", { detail: nom }));
+    }
+  });
+</script>
