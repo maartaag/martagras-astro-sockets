@@ -4,57 +4,26 @@ import FormSendMessage from "./FormSendMessage.astro";
 import UserList from "./UserList.astro";
 ---
 
-<style>
-  #form {
-    background: rgba(0, 0, 0, 0.15);
-    padding: 0.25rem;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    height: 3rem;
-    box-sizing: border-box;
-    backdrop-filter: blur(10px);
-  }
-  #input {
-    border: none;
-    padding: 0 1rem;
-    flex-grow: 1;
-    border-radius: 2rem;
-    margin: 0.25rem;
-  }
-  #input:focus {
-    outline: none;
-  }
-  #form > button {
-    background: #333;
-    border: none;
-    padding: 0 1rem;
-    margin: 0.25rem;
-    border-radius: 3px;
-    outline: none;
-    color: #fff;
-  }
+<div class="flex h-screen bg-gray-100">
+  <!-- Chat principal -->
+  <div class="flex flex-col flex-1">
+    <!-- Header -->
+    <div class="bg-white shadow p-4 font-semibold">Whatsapp</div>
 
-  #messages {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-  }
-  #messages > li {
-    padding: 0.5rem 1rem;
-  }
-  #messages > li:nth-child(odd) {
-    background: #efefef;
-  }
-</style>
+    <!-- Mensajes -->
+    <ul id="messages" class="flex-1 overflow-y-auto p-4 space-y-2"></ul>
 
+    <!-- Input -->
+    <FormSendMessage />
+
+    <!-- USERS RIGHT -->
+    <aside class="w-64 bg-gray-900 text-white p-4 flex flex-col">
+      <h2 class="text-xl font-bold mb-4">Usuarios</h2>
+      <UserList />
+    </aside>
+  </div>
+</div>
 <FormUserName />
-<UserList />
-<ul id="messages"></ul>
-<FormSendMessage />
-
 <script>
   import { io } from "socket.io-client";
   const socket = io("http://localhost:3000");
