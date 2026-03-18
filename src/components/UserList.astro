@@ -1,0 +1,15 @@
+<button id="Users">Usuaris</button>
+<script>
+  import { io } from "socket.io-client";
+  const socket = io("http://localhost:3000");
+  const users = document.getElementById("Users");
+  users.addEventListener("click", () => {
+    socket.emit("users:list");
+  });
+  socket.on("users:list", (valor) => {
+    const item = document.createElement("li");
+    item.textContent = "Usuarios conectados: " + valor.join(", ");
+    messages.appendChild(item);
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+</script>

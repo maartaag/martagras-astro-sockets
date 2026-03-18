@@ -1,7 +1,7 @@
 ---
 import FormUserName from "./FormUserName.astro";
 import FormSendMessage from "./FormSendMessage.astro";
-import nom from "./FormUserName.astro";
+import UserList from "./UserList.astro";
 ---
 
 <style>
@@ -51,7 +51,7 @@ import nom from "./FormUserName.astro";
 </style>
 
 <FormUserName />
-<button id="Users">Usuaris</button>
+<UserList />
 <ul id="messages"></ul>
 <FormSendMessage />
 
@@ -60,11 +60,7 @@ import nom from "./FormUserName.astro";
   const socket = io("http://localhost:3000");
 
   const messages = document.getElementById("messages");
-  const users = document.getElementById("Users");
 
-  users.addEventListener("click", () => {
-    socket.emit("users:list");
-  });
   socket.on("chat:message", (obj) => {
     const item = document.createElement("li");
     item.textContent = obj.nombre + ":  " + obj.mensaje + " - " + obj.data;
@@ -83,12 +79,7 @@ import nom from "./FormUserName.astro";
     messages.appendChild(item);
     window.scrollTo(0, document.body.scrollHeight);
   });
-  socket.on("users:list", (valor) => {
-    const item = document.createElement("li");
-    item.textContent = "Usuarios conectados: " + valor.join(", ");
-    messages.appendChild(item);
-    window.scrollTo(0, document.body.scrollHeight);
-  });
+
   socket.on("chat:typing", (valor) => {
     const item = document.createElement("li");
     item.textContent = valor + " está escribiendo...";
