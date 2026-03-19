@@ -1,5 +1,9 @@
-<button id="Users">Veure Usuaris</button>
-<ul id="userList" class="mt-4 space-y-2"></ul>
+<aside class="w-64 bg-gray-900 text-white p-4 flex flex-col">
+  <h2 class="text-xl font-bold mb-4">Usuarios</h2>
+
+  <ul id="userList" class="mt-4 space-y-2"></ul>
+</aside>
+
 <script>
   import { io } from "socket.io-client";
   const socket = io("http://localhost:3000");
@@ -7,9 +11,9 @@
   const users = document.getElementById("Users");
   const list = document.getElementById("userList");
 
-  users.addEventListener("click", () => {
-    socket.emit("users:list");
-  });
+  // users.addEventListener("click", () => {
+  //   socket.emit("users:list");
+  // });
   socket.on("users:list", (valor) => {
     const item = document.createElement("li");
     list.innerHTML = "";

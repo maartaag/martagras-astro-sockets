@@ -1,180 +1,46 @@
-# Astro Starter Kit: Basics
+# Whatsapp
 
-```sh
-npm create astro@latest -- --template basics
-```
+Aquest projecte és una aplicació de xat en temps real feta amb **Node.js + Express + Socket.IO** la part de servidor i **Astro** per al client.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Permet:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-Chat en tiempo real con Socket.IO
-Para los GenZ: Whatsapp con socket.io
-
-Objetivo
-En esta actividad desarrollarás un chat en tiempo real utilizando:
-
-Node.js + Express para el backend
-Socket.IO para la comunicación en tiempo real
-Astro para el frontend
-El objetivo es entender cómo funciona la comunicación bidireccional entre cliente y servidor mediante eventos.
-
-Requisitos
-Tu aplicación debe permitir:
-
-Introducir un nombre de usuario al entrar al chat.
-Enviar mensajes en tiempo real.
-Mostrar los mensajes enviados por todos los usuarios conectados.
-Mostrar cuando un usuario entra o sale del chat.
-Todos los usuarios conectados deben ver los mensajes instantáneamente, sin recargar la página.
-
-Requisitos técnicos
-Backend
-Debes crear un servidor con:
-
-Node.js
-Express
-Socket.IO
-El servidor debe:
-
-aceptar conexiones de clientes
-recibir mensajes
-retransmitirlos a todos los usuarios conectados
-Frontend
-Debes usar Astro para construir la interfaz.
-
-La página debe contener:
-
-campo para nombre de usuario
-lista de mensajes
-campo para escribir mensajes
-botón para enviar
-La comunicación con el servidor debe realizarse mediante Socket.IO client.
-
-Mejoras
-Añade algo como:
-
-timestamps en los mensajes
-lista de usuarios conectados
-indicador de "usuario está escribiendo..."
-estilos personalizados
-****\*\*****\*\*\*\*****\*\*****\_\_****\*\*****\*\*\*\*****\*\***** <-- ¿se te ocurre alguna mejora mejor? ponla aquí! :D
-Entrega
-La entrega debe incluir un zip con:
-
-un README.md con:
-las url de los repositorios (cliente + servidor) de los proyectos.
-instrucciones para ejecutar el servidor.
-instrucciones para ejecutar el cliente.
-problemas encontrados y soluciones.
-el código fuente del cliente.
-el código fuente del servidor
+- Connectar-se amb un nom d’usuari.
+- Veure en temps real quins usuaris estan connectats.
+- Enviar i rebre missatges en temps real.
+- Veure quan un usuari està escrivint.
+- Detectar desconnexions i actualitzar la llista d’usuaris automàticament.
 
 ---
 
-Pizarra colaborativa en tiempo real
-Objetivo
-En esta actividad crearás una pizarra colaborativa donde varios usuarios puedan dibujar simultáneamente en tiempo real.
+## 📂 URL contingut
 
-Cuando un usuario dibuje en el lienzo, todos los demás usuarios conectados deberán ver el dibujo inmediatamente.
+- **Servidor**: [\[URL del repositori del servidor\]](http://localhost:3000)
+- **Client**: [\[URL del repositori del client\]](http://localhost:4321/)
 
-La aplicación utilizará:
+---
 
-Node.js + Express
-Socket.IO
-Astro
-HTML Canvas
-Requisitos
-La aplicación debe permitir:
+## ⚙️ Instruccions per executar el servidor i client
 
-Dibujar sobre un canvas con el ratón.
-Enviar los trazos al servidor.
-Mostrar los trazos en todos los navegadores conectados en tiempo real.
-Permitir limpiar el canvas.
-Requisitos técnicos
-Backend
-El servidor debe:
+1. Clona el repositori del servidor:
 
-aceptar conexiones mediante Socket.IO
-recibir eventos de dibujo
-retransmitirlos al resto de usuarios
-Ejemplo de eventos:
+2. Executa les comandes en la carpeta del servidor on esta src, public,...
 
-draw:start
-draw:move
-draw:end
-clear
-Frontend
-La interfaz debe incluir:
+```bash
+npm install
+npm run dev
+```
 
-un canvas
-un botón Limpiar
-Cuando el usuario dibuje:
+## Problemes trobats i solucions
 
-se envía la información del trazo al servidor
-el servidor la envía al resto de clientes
-todos los clientes dibujan el trazo
-Información que puede enviarse
-Cada evento puede incluir datos como:
+1. Usuari esta escrivint
+   Al escriure un usuari, per cada tecla premuda s'enviava un missatge que esta escrivint.
+   Ara he fet que quan escriu canvia un petit text sobre del input i quan para d'escriure (no prems tecles) s'espera 1s i envia que has parat d'escriure i el petit text es torna blanc.
 
-{
-x: number,
-y: number,
-color: string,
-size: number
-}
-Mejoras
-Implementa 1 o 2 mejoras extra:
+2. Disconnect multiple
+   Al desconectarse un usuari enviava el missatge 3 vegades, això és perquè es fa run al script quan es crea un component. Per això només ho ensenyo quan aquest disconnect té assignat un nopm (un if si el nom no es null)
 
-selección de color
-grosor de línea
-nombre de usuario
-guardar el estado del canvas
-****\*\*****\*\*\*\*****\*\*****\_\_****\*\*****\*\*\*\*****\*\***** <-- ¿se te ocurre alguna mejora mejor? ponla aquí! :D
-Entrega
-La entrega debe incluir un zip con:
+3. Obligatori posar nom
+   Perque sigui obligatori posar nom surt un form i la resta no es clickable. És el primer que apareix. Quan poses nom i envies, s'actualitza al server i es deiza de veure el form.
 
-un README.md con:
-las url de los repositorios (cliente + servidor) de los proyectos.
-instrucciones para ejecutar el servidor.
-instrucciones para ejecutar el cliente.
-problemas encontrados y soluciones.
-el código fuente del cliente.
-el código fuente del servidor.
+4. Usaris connectats
+   Quan demanava veure els usuaris connectats, veia els actuals pero també els de fa dies conectats. Per això he creat dues llistes al server, una de currentUsers i l'altre la llista de persones la qual té l'històric.
