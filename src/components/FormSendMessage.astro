@@ -1,3 +1,4 @@
+<p id="typing" class="text-sm text-gray-400 h-4"></p>
 <form id="form" action="" class="p-3 bg-white border-t flex gap-2">
   <input
     id="input"
@@ -13,7 +14,12 @@
 
   const form = document.getElementById("form");
   const input = document.getElementById("input");
+  const typingIndicator = document.getElementById("typing");
+
   let NOM;
+
+  let time;
+
   window.addEventListener("userConnected", (e) => {
     NOM = e.detail;
   });
@@ -33,5 +39,16 @@
   });
   input.addEventListener("input", () => {
     socket.emit("chat:typing", NOM);
+    clearTimeout(time);
+    time = setTimeout(() => {
+      socket.emit("chat:stopTyping", NOM);
+    }, 1000); // quan deixa de apretar teclas, espera 1 sec
+  });
+
+  socket.on("chat:typing", (nom) => {
+    typingIndicator.textContent = `${nom} está escribiendo...`;
+  });
+  socket.on("chat:stopTyping", (nom) => {
+    typingIndicator.textContent = "";
   });
 </script>

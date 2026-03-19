@@ -61,13 +61,6 @@ import UserList from "./UserList.astro";
     window.scrollTo(0, document.body.scrollHeight);
   });
 
-  socket.on("chat:typing", (valor) => {
-    const item = document.createElement("li");
-    item.textContent = valor + " está escribiendo...";
-    messages.appendChild(item);
-    window.scrollTo(0, document.body.scrollHeight);
-  });
-
   function renderMessage({ nombre, mensaje, hora, isMe }) {
     return `
     <li class="flex ${isMe ? "justify-end" : "justify-start"} w-full">
