@@ -1,15 +1,24 @@
-<button id="Users">Usuaris</button>
+<button id="Users">Veure Usuaris</button>
+<ul id="userList" class="mt-4 space-y-2"></ul>
 <script>
   import { io } from "socket.io-client";
   const socket = io("http://localhost:3000");
+
   const users = document.getElementById("Users");
+  const list = document.getElementById("userList");
+
   users.addEventListener("click", () => {
     socket.emit("users:list");
   });
   socket.on("users:list", (valor) => {
     const item = document.createElement("li");
-    item.textContent = "Usuarios conectados: " + valor.join(", ");
-    messages.appendChild(item);
-    window.scrollTo(0, document.body.scrollHeight);
+    list.innerHTML = "";
+
+    valor.forEach((user) => {
+      const li = document.createElement("li");
+      li.textContent = user;
+      li.className = "bg-gray-800 p-2 rounded";
+      list.appendChild(li);
+    });
   });
 </script>
