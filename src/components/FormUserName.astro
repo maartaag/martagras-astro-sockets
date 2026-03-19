@@ -23,6 +23,8 @@
     e.preventDefault();
     if (nombre.value) {
       let nom = nombre.value;
+
+      window.NOM = nom;
       formUser.style.display = "none";
       socket.emit("connected", nombre.value);
       formUser.style.display = "none";
