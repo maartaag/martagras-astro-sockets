@@ -1,3 +1,7 @@
+---
+import Button from "./base/Button.astro";
+---
+
 <form
   id="formUser"
   class="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
@@ -10,7 +14,7 @@
       placeholder="Tu nombre..."
       class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
     />
-    <button>Entrar</button>
+    <Button type="submit">Entrar</Button>
   </div>
 </form>
 <script>
